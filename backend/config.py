@@ -1,0 +1,18 @@
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+
+class Config:
+    DB_HOST = os.getenv('DB_HOST', 'localhost')
+    DB_PORT = int(os.getenv('DB_PORT', 3306))
+    DB_USER = os.getenv('DB_USER', 'root')
+    DB_PASSWORD = os.getenv('DB_PASSWORD', '111111')
+    DB_NAME = os.getenv('DB_NAME', 'property_management')
+    
+    JWT_SECRET_KEY = os.getenv('JWT_SECRET_KEY', 'property-management-secret-key')
+    JWT_ACCESS_TOKEN_EXPIRES = 86400
+    
+    PORT = int(os.getenv('PORT', 5001))
+    DEBUG = True
